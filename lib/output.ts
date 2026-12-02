@@ -7,7 +7,7 @@
  *
  * @var {string}
  */
-export const APPLICATION_VERSION = "26.11.3";
+export const APPLICATION_VERSION = "26.11.4";
 
 /**
  * APPLICATION_VERSION_MAJOR
@@ -28,7 +28,7 @@ export const APPLICATION_VERSION_MINOR = 11;
  *
  * @var {number}
  */
-export const APPLICATION_VERSION_REVISION = 3;
+export const APPLICATION_VERSION_REVISION = 4;
 
 /**
  * BACKUPJOBAUTORETENTION_AUTOMATIC
@@ -6552,6 +6552,13 @@ export type libcomet_DestinationConfig = {
 	 */
 	RepoInitTimestamp: number
 	/**
+	 * A hash of the Storage Vault's stored config file, recorded by the backup client. Used for
+	 * verification during key rotation.
+	 * This field is available in Comet 26.11.4 and later.
+	 * Omission from JSON will be interpreted as empty-string
+	 */
+	ConfigHash?: string
+	/**
 	 * Storage Vault quota
 	 */
 	StorageLimitEnabled: boolean
@@ -7036,6 +7043,14 @@ export type libcomet_DeviceConfig = {
 	 * Omission from JSON will be interpreted as 0 (zero)
 	 */
 	NinjaOneNodeId?: number
+	/**
+	 * Default disabled. If set, Linux devices do not perform file operations inside other users' home
+	 * directories as the owning user.
+	 * This allows backing up and restoring root-owned content inside system-user home directories
+	 * (e.g. /var/backups), but removes protection against symlinks placed by those users.
+	 * Omission from JSON will be interpreted as false
+	 */
+	DisableLinuxSandboxing?: boolean
 	/**
 	 * A hash of a hardware-derived secret that the device supplies on every device-scoped API call,
 	 * binding the device to its DeviceID.
